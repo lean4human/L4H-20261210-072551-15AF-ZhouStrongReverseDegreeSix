@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072551-15AF-ZhouStrongReverseDegreeSix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple undirected graph $G$, let $F(G)$ be the family of finite graphs reachable from $G$ by a finite sequence of $\\Delta$–Y and Y–$\\Delta$ moves. Let $F_{\\mathrm{str}}(G)$ be the family reachable by a finite sequence of $\\Delta$–Y and strong Y–$\\Delta$ moves. The empty sequence is allowed in both families, and reachable graphs are considered up to graph isomorphism.\n\nA $\\Delta$–Y move deletes the three edges of a triangle and adds a new vertex adjacent to exactly its three vertices. A Y–$\\Delta$ move deletes a vertex of degree three and inserts the missing edges among its three former neighbors so that they form a triangle. This reverse move is strong if those three neighbors are pairwise nonadjacent before the move.\n\nFor $d\\in\\mathbb{N}$, let $P(d)$ assert that $F(G)=F_{\\mathrm{str}}(G)$ for every such starting graph $G$ in which each vertex has degree at least $d$. The conjecture that six is the least threshold takes the form\n$$\nP(6)\\ \\land\\ \\bigl(\\forall d\\in\\mathbb{N},\\ d<6\\ \\Rightarrow\\ \\neg P(d)\\bigr).\n$$",
+          "title": "Zhou’s conjecture on the sharp degree-six threshold for strong Y–Δ moves",
+          "value": "The threshold determines the least degree bound on the starting graph that lets us restrict reverse moves to vertices with independent neighborhoods while preserving the entire reachable family."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限简单无向图。记 $F(G)$ 为从 $G$ 出发，经过有限次 $\\Delta$–Y 或 Y–$\\Delta$ 变换可达的图族。记 $F_{\\mathrm{str}}(G)$ 为从 $G$ 出发，经过有限次 $\\Delta$–Y 或强 Y–$\\Delta$ 变换可达的图族。两者均允许空变换序列，并按图同构识别可达图。\n\n一次 $\\Delta$–Y 变换删去一个三角形的三条边，再添加一个新顶点，使它恰与该三角形的三个顶点相邻。一次 Y–$\\Delta$ 变换删去一个度为 $3$ 的顶点，并在它原有的三个邻点之间补上缺失的边，使这三个邻点构成三角形。若在变换前这三个邻点两两不相邻，则称这次逆变换为强变换。\n\n对 $d\\in\\mathbb{N}$，令 $P(d)$ 表示任意每个顶点的度都至少为 $d$ 的起始图 $G$ 都满足 $F(G)=F_{\\mathrm{str}}(G)$。Zhou 猜想最小阈值为 $6$，即\n$$\nP(6)\\ \\land\\ \\bigl(\\forall d\\in\\mathbb{N},\\ d<6\\ \\Rightarrow\\ \\neg P(d)\\bigr).\n$$",
+          "title": "Zhou 关于强 Y–Δ 变换的最小度阈值恰为 6 的猜想",
+          "value": "这一阈值给出起始图所需的最低度数下界。在该下界下，只在邻点两两不相邻的顶点实施逆变换，仍能得到原来的整个可达图族。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhichen Zhou"
+        ],
+        "locator": "arXiv:2609.08963v1. §2, p. 4, the unnumbered conjecture immediately after Lemma 10. Definitions 3–5 on p. 3 specify the moves and reachable families.",
+        "path": "README.md",
+        "prior_credit": "Zhou proves sufficiency at degree seven in Lemma 10 and conjectures the sharp threshold of six in the following remark. TrureTuring’s DeltaY.zhou_sharp_threshold at the cited revision proves sufficiency at six and failure at every lower natural threshold.",
+        "revision": "fef4c8958ad61968c0c4c5c6004ad0bd2612990e",
+        "sha256": "a48664c74a86eda0c9cfa195042874e8463547ada5251070f3a8472641fdf6cd"
+      },
+      "state": "preparing",
+      "target_digest": "e6740f8472f103e6b092a065610127615fd358cc83a449e92b2ee5d2b132ecd3"
+    }
+  }
 }
