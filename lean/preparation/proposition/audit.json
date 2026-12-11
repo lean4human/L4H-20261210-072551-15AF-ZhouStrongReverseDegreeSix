@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty carrier and disconnected graphs are allowed. The empty carrier admits neither local move.",
+      "clause": "finite-graph-domain",
+      "conclusion": "Every graph used for a seed, an intermediate state, or a comparison endpoint is finite, simple and undirected.",
+      "definitions": "Mathlib SimpleGraph supplies symmetric and irreflexive adjacency, with one adjacency proposition per unordered pair.",
+      "dependencies": "The target uses Mathlib SimpleGraph and Finite for the objects specified in the opening of Section 2.",
+      "hypotheses": "The finiteV field requires a finite vertex carrier. The recorded definition places no connectivity constraint on the graph.",
+      "nonvacuity": "Complete graphs on finite nonempty carriers instantiate the domain and provide eligible seeds for any natural bound.",
+      "quantifiers": "The vertex carrier can be any type in the target universe with a finiteness witness.",
+      "scope_and_credit": "Zhou fixes this graph domain in the paragraph preceding Definition 3 on page 3 of the fixed paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every edge incident to the new center is specified by the center field. Irreflexivity rules out a loop there.",
+      "clause": "forward-move",
+      "conclusion": "The adjacency equivalences remove precisely the three triangle edges, preserve the other old edges and add exactly the three spokes.",
+      "definitions": "ForwardSpec uses an equivalence from Option A to the new carrier. None identifies the new center and some identifies each old vertex.",
+      "dependencies": "The construction uses the site distinctness fields, site membership, an option equivalence and SimpleGraph adjacency.",
+      "hypotheses": "The three site vertices must already form a triangle. The new carrier contains the image of every old vertex and one additional center.",
+      "nonvacuity": "A three-vertex complete graph admits a forward step and gives a three-leaf star on four vertices.",
+      "quantifiers": "A forward step chooses three distinct vertices and checks adjacency for every distinct pair in that triple.",
+      "scope_and_credit": "This is the forward part of Zhou’s Definition 3 on page 3 and is common to the ordinary and strong families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An existing edge between two neighbors is kept as a single edge because a simple graph cannot carry parallel edges.",
+      "clause": "ordinary-reverse-move",
+      "conclusion": "The disjunction retains all edges between survivors and supplies each of the three pairs in the site, giving a triangle.",
+      "definitions": "ReverseSpec identifies the old carrier with Option B. The none vertex is deleted and the some vertices are all survivors.",
+      "dependencies": "The encoding uses Site, Option B ≃ A and simple adjacency to realize the selected no-parallel-edge convention.",
+      "hypotheses": "The center adjacency equivalence gives exactly three neighbors, because the site lists three pairwise distinct vertices.",
+      "nonvacuity": "Reverse at the center of a three-leaf star produces a triangle. A degree-three center with old edges among its neighbors also admits the ordinary reverse.",
+      "quantifiers": "A reverse step chooses a center on the old carrier and a triple of surviving vertices, and specifies adjacency for every surviving pair.",
+      "scope_and_credit": "The reverse part of Definition 3 and the second convention in Zhou’s introduction specify this update.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single old edge between distinct neighbors excludes the reverse from strong mode. The ordinary mode still permits that reverse.",
+      "clause": "strong-reverse-move",
+      "conclusion": "Every strong reverse is an ordinary reverse. Forward moves are common to both modes because both take the same first disjunct.",
+      "definitions": "ReverseSpec.Independent tests old adjacency via place applied to the surviving vertices. GraphMove true requires that predicate on a reverse.",
+      "dependencies": "The distinction uses ReverseSpec, its independence predicate, and the Boolean tag in GraphMove.",
+      "hypotheses": "The degree-three requirement still comes from ReverseSpec. Strong reverse adds pairwise nonadjacency before the step.",
+      "nonvacuity": "The three-leaf star has an independent neighborhood at its center and realizes a strong reverse step.",
+      "quantifiers": "Independence quantifies over every distinct pair of neighbors in the chosen reverse site on the old graph.",
+      "scope_and_credit": "Definition 5 on page 3 calls an independent triple an empty triangle and uses it to restrict reverse moves.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reflexive case includes the seed in both families. Isomorphic finite endpoints have the same membership status.",
+      "clause": "reachable-families",
+      "conclusion": "The ordinary family allows either move, and the strong family permits both forward moves and only independent-site reverses.",
+      "definitions": "Reach is the reflexive transitive closure of the appropriate move relation. Family recognizes its endpoint up to graph isomorphism.",
+      "dependencies": "FiniteGraph, GraphMove, Relation.ReflTransGen and the Mathlib graph isomorphism type supply the family predicates.",
+      "hypotheses": "The same Boolean mode is used throughout a history. The degree condition on the seed introduces no restriction on intermediate states.",
+      "nonvacuity": "Every seed reaches itself. A graph with a triangle admits a nonempty forward history in both modes.",
+      "quantifiers": "For each seed and candidate endpoint the family predicate existentially quantifies a finite endpoint and an isomorphism to the candidate.",
+      "scope_and_credit": "Definitions 4–5 on page 3 specify the two families. The edge-count equivalence makes the conjecture invariant under the choice to compare isomorphic endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition is vacuous on the empty vertex type, where no move is available and the two reachable families agree.",
+      "clause": "starting-degree-bound",
+      "conclusion": "The bound determines eligibility before any transforms take place, and the test for the equality of families follows it in P.",
+      "definitions": "The degree is the Nat.card of the subtype of neighbors in the finite simple starting graph.",
+      "dependencies": "SimpleGraph.neighborSet and Nat.card express the degree bound without choosing a default minimum for an empty graph.",
+      "hypotheses": "The natural number d is a lower bound for each such cardinality. There is no connectivity requirement on the seed.",
+      "nonvacuity": "The complete graph on d plus one vertices realizes a seed whose vertex degrees all equal d.",
+      "quantifiers": "MinDegree quantifies over every vertex of the one starting graph selected in the outer quantifier of P.",
+      "scope_and_credit": "The graph G in Lemma 10 on page 4 is the seed whose degree is measured, and the same convention applies in the following remark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ordinary histories contain strong histories, so the substantive inclusion is from ordinary to strong. Empty graphs satisfy the biconditional.",
+      "clause": "family-equality",
+      "conclusion": "The biconditional compares full reachable families. A reachable non-strong reverse loses an edge, so its endpoint cannot belong to the edge-count-preserving strong family.",
+      "definitions": "F and Fstr correspond to Family false and Family true respectively, and their equality is the biconditional on membership for each endpoint.",
+      "dependencies": "This clause combines MinDegree with the two modes of Family. Edge counts are isomorphism invariants of finite simple graphs.",
+      "hypotheses": "The sole degree condition is G.MinDegree d in the implication for the seed. Both sides use the identical seed and candidate endpoint.",
+      "nonvacuity": "At any natural threshold seeds exist, and every seed has at least one common reachable endpoint by the empty history.",
+      "quantifiers": "P universally quantifies the degree-eligible seed and then every finite simple comparison endpoint H.",
+      "scope_and_credit": "Definition 5 gives the inclusion and Lemma 10 gives equality at seven. Zhou’s next remark proposes a sharp lower threshold for this equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower comparison includes zero and excludes six. Sufficiency persists above six since a higher lower bound implies the bound at six.",
+      "clause": "sharp-threshold",
+      "conclusion": "The first conjunct yields sufficiency for every eligible seed at six. Each negated P below six asserts failure of the universal equality at that threshold.",
+      "definitions": "The target unfolds to P at six and the negation of P at each smaller threshold. P itself is the universal equality of families.",
+      "dependencies": "The target is a conjunction of two propositions built from P. The separate TrureTuring result has the same conjunction and natural quantifiers.",
+      "hypotheses": "Every occurrence of P uses the initial-vertex degree condition. The lower-threshold implication is guarded by strict comparison with six.",
+      "nonvacuity": "Complete graphs on seven vertices and larger give eligible seeds at six. Sharpness requires a separating reachable endpoint for some eligible seed at each lower threshold.",
+      "quantifiers": "Six is a fixed argument of P and the second conjunct universally quantifies d over naturals with d strictly below six.",
+      "scope_and_credit": "The conjecture is Zhou’s unnumbered remark after Lemma 10 on page 4. The fixed formal proof is credited separately to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f78ba67bb7e3c1c64d28e6eb5323c5b7f11efb782cce3e5e44e9353ae0d4fe1e",
+  "repository": "lean4human/L4H-20261210-072551-15AF-ZhouStrongReverseDegreeSix",
+  "reviewer_operation": "site-review-m8pYI9pgYKRTF_vVG6PZPai_tB2FvL51_x6uB5asNIw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening of Section 2 and Definitions 3–5 fix the graph domain, both moves, the site condition and both families. The introduction chooses the simple-edge convention. Lemma 10 and the immediately following unnumbered conjecture fix the starting degree condition and the threshold. The conjunction records sufficiency and failure at every smaller natural threshold. Finite histories are reflexive and endpoints are compared up to isomorphism. Forward moves and strong reverse moves preserve edge count. An ordinary history with any non-strong reverse strictly decreases it, since no step increases edge count. Its endpoint cannot be isomorphic to a strong endpoint. This connects the frozen family equality to the automatic-strength formulation in Lemma 10 and covers both formulations of the claim.",
+  "source_digest": "a48664c74a86eda0c9cfa195042874e8463547ada5251070f3a8472641fdf6cd",
+  "target_id": "proposition"
+}

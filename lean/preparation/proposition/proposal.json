@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple undirected graph $G$,",
+      "id": "finite-graph-domain",
+      "lean_fragment": "structure ZhouDeltaY.FiniteGraph where\n  V : Type u\n  graph : SimpleGraph V\n  finiteV : Finite V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $\\Delta$–Y move deletes the three edges of a triangle and adds a new vertex adjacent to exactly its three vertices.",
+      "id": "forward-move",
+      "lean_fragment": "structure ZhouDeltaY.ForwardSpec {A B : Type*} (G : SimpleGraph A) (H : SimpleGraph B) where\n  T : ZhouDeltaY.Site A\n  place : Option A ≃ B\n  triangle : ∀ x y, T.Has x → T.Has y → x ≠ y → G.Adj x y\n  old_old : ∀ x y, H.Adj (place (some x)) (place (some y)) ↔\n    G.Adj x y ∧ ¬ (T.Has x ∧ T.Has y ∧ x ≠ y)\n  center : ∀ x, H.Adj (place none) (place (some x)) ↔ T.Has x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Y–$\\Delta$ move deletes a vertex of degree three and inserts the missing edges among its three former neighbors so that they form a triangle.",
+      "id": "ordinary-reverse-move",
+      "lean_fragment": "structure ZhouDeltaY.ReverseSpec {A B : Type*} (G : SimpleGraph A) (H : SimpleGraph B) where\n  T : ZhouDeltaY.Site B\n  place : Option B ≃ A\n  center : ∀ x, G.Adj (place none) (place (some x)) ↔ T.Has x\n  old_old : ∀ x y, H.Adj x y ↔\n    G.Adj (place (some x)) (place (some y)) ∨ (T.Has x ∧ T.Has y ∧ x ≠ y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This reverse move is strong if those three neighbors are pairwise nonadjacent before the move.",
+      "id": "strong-reverse-move",
+      "lean_fragment": "def ZhouDeltaY.ReverseSpec.Independent {A B : Type*} {G : SimpleGraph A} {H : SimpleGraph B}\n    (m : ZhouDeltaY.ReverseSpec G H) : Prop :=\n  ∀ x y, m.T.Has x → m.T.Has y → x ≠ y → ¬ G.Adj (m.place (some x)) (m.place (some y))\n\ndef ZhouDeltaY.GraphMove {A B : Type*} (strong : Bool)\n    (G : SimpleGraph A) (H : SimpleGraph B) : Prop :=\n  Nonempty (ZhouDeltaY.ForwardSpec G H) ∨\n    ∃ m : ZhouDeltaY.ReverseSpec G H, strong = true → m.Independent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple undirected graph $G$, let $F(G)$ be the family of finite graphs reachable from $G$ by a finite sequence of $\\Delta$–Y and Y–$\\Delta$ moves. Let $F_{\\mathrm{str}}(G)$ be the family reachable by a finite sequence of $\\Delta$–Y and strong Y–$\\Delta$ moves. The empty sequence is allowed in both families, and reachable graphs are considered up to graph isomorphism.",
+      "id": "reachable-families",
+      "lean_fragment": "abbrev ZhouDeltaY.Reach (strong : Bool) (G H : ZhouDeltaY.FiniteGraph.{u}) : Prop :=\n  Relation.ReflTransGen (fun A B : ZhouDeltaY.FiniteGraph.{u} =>\n    ZhouDeltaY.GraphMove strong A.graph B.graph) G H\n\ndef ZhouDeltaY.Family (strong : Bool) (G H : ZhouDeltaY.FiniteGraph.{u}) : Prop :=\n  ∃ K : ZhouDeltaY.FiniteGraph.{u}, ZhouDeltaY.Reach strong G K ∧ Nonempty (K.graph ≃g H.graph)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The degree bound applies to the starting graph. The starting graph may be disconnected.",
+      "id": "starting-degree-bound",
+      "lean_fragment": "def ZhouDeltaY.FiniteGraph.MinDegree (G : ZhouDeltaY.FiniteGraph) (d : ℕ) : Prop :=\n  ∀ x : G.V, d ≤ Nat.card ↥(G.graph.neighborSet x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $d\\in\\mathbb{N}$, let $P(d)$ assert that $F(G)=F_{\\mathrm{str}}(G)$ for every such starting graph $G$ in which each vertex has degree at least $d$.",
+      "id": "family-equality",
+      "lean_fragment": "def ZhouDeltaY.P (d : ℕ) : Prop :=\n  ∀ G : ZhouDeltaY.FiniteGraph.{u}, G.MinDegree d →\n    ∀ H : ZhouDeltaY.FiniteGraph.{u}, ZhouDeltaY.Family false G H ↔ ZhouDeltaY.Family true G H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP(6)\\ \\land\\ \\bigl(\\forall d\\in\\mathbb{N},\\ d<6\\ \\Rightarrow\\ \\neg P(d)\\bigr).\n$$",
+      "id": "sharp-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ZhouDeltaY.P.{u} 6 ∧ ∀ d : ℕ, d < 6 → ¬ ZhouDeltaY.P.{u} d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fef4c8958ad61968c0c4c5c6004ad0bd2612990e",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the sharp threshold as sufficiency at six together with failure of the universal family equality at every lower natural threshold.",
+      "credit": "Zhichen Zhou proves strong-move sufficiency at seven in Lemma 10 and conjectures the sharp threshold in the following remark of arXiv:2609.08963v1. TrureTuring’s fixed DeltaY.zhou_sharp_threshold gives the subsequent formal solution.",
+      "motivation": "The minimum degree of the starting graph controls whether restricting reverse moves to vertices with independent neighborhoods preserves every reachable endpoint.",
+      "statement": "For a finite simple undirected graph $G$, let $F(G)$ be the family of finite graphs reachable from $G$ by a finite sequence of $\\Delta$–Y and Y–$\\Delta$ moves. Let $F_{\\mathrm{str}}(G)$ be the family reachable by a finite sequence of $\\Delta$–Y and strong Y–$\\Delta$ moves. The empty sequence is allowed in both families, and reachable graphs are considered up to graph isomorphism.\n\nA $\\Delta$–Y move deletes the three edges of a triangle and adds a new vertex adjacent to exactly its three vertices. A Y–$\\Delta$ move deletes a vertex of degree three and inserts the missing edges among its three former neighbors so that they form a triangle. This reverse move is strong if those three neighbors are pairwise nonadjacent before the move.\n\nFor $d\\in\\mathbb{N}$, let $P(d)$ assert that $F(G)=F_{\\mathrm{str}}(G)$ for every such starting graph $G$ in which each vertex has degree at least $d$. The conjecture that six is the least threshold takes the form\n$$\nP(6)\\ \\land\\ \\bigl(\\forall d\\in\\mathbb{N},\\ d<6\\ \\Rightarrow\\ \\neg P(d)\\bigr).\n$$",
+      "title": "Zhou’s conjecture on the sharp degree-six threshold for strong Y–Δ moves"
+    },
+    "zh": {
+      "contribution": "本站把锐阈值写成两个合取项：下界六对所有起始图充分，每个更低的自然数下界都存在使两种图族不同的起始图。",
+      "credit": "Zhichen Zhou 在 arXiv:2609.08963v1 的引理 10 中证明下界七充分，随后猜想锐阈值为六。TrureTuring 固定版本中的 DeltaY.zhou_sharp_threshold 给出后续的形式化解答。",
+      "motivation": "起始图的最小度决定了将逆变换限制在邻点两两不相邻的顶点后，是否仍能得到整个可达图族。",
+      "statement": "设 $G$ 是有限简单无向图。记 $F(G)$ 为从 $G$ 出发，经过有限次 $\\Delta$–Y 或 Y–$\\Delta$ 变换可达的图族。记 $F_{\\mathrm{str}}(G)$ 为从 $G$ 出发，经过有限次 $\\Delta$–Y 或强 Y–$\\Delta$ 变换可达的图族。两者均允许空变换序列，并按图同构识别可达图。\n\n一次 $\\Delta$–Y 变换删去一个三角形的三条边，再添加一个新顶点，使它恰与该三角形的三个顶点相邻。一次 Y–$\\Delta$ 变换删去一个度为 $3$ 的顶点，并在它原有的三个邻点之间补上缺失的边，使这三个邻点构成三角形。若在变换前这三个邻点两两不相邻，则称这次逆变换为强变换。\n\n对 $d\\in\\mathbb{N}$，令 $P(d)$ 表示任意每个顶点的度都至少为 $d$ 的起始图 $G$ 都满足 $F(G)=F_{\\mathrm{str}}(G)$。Zhou 猜想最小阈值为 $6$，即\n$$\nP(6)\\ \\land\\ \\bigl(\\forall d\\in\\mathbb{N},\\ d<6\\ \\Rightarrow\\ \\neg P(d)\\bigr).\n$$",
+      "title": "Zhou 关于强 Y–Δ 变换的最小度阈值恰为 6 的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072551-15AF-ZhouStrongReverseDegreeSix",
+  "review_scope": {
+    "boundary_cases": "Both histories may have length zero. Disconnected seeds are allowed. The Lean degree predicate holds vacuously for an empty carrier, which admits no move and satisfies family equality for every threshold.",
+    "correspondence": {
+      "conclusion": "The ordinary and strong reachable families coincide for every eligible seed at six. For each smaller natural threshold the universal equality fails.",
+      "correspondence": "ZhouDeltaY.P uses mutual endpoint membership up to graph isomorphism. If any ordinary history uses a non-strong reverse, it loses edges. All strong histories preserve edge count, and isomorphism preserves it too. Thus family equality also captures Lemma 10’s assertion that every reachable reverse is strong.",
+      "definitions": "The introduction on pages 1–2 selects simple-edge union for ordinary reverse moves. Definitions 3–5 on page 3 define the forward move, the ordinary and strong families, and the independence condition for a strong reverse.",
+      "hypotheses": "The starting graph is finite, simple and undirected. At each natural threshold every starting vertex meets the lower degree bound. All intermediate graphs are finite simple graphs and may have smaller degree.",
+      "reviewer": "site-review-m8pYI9pgYKRTF_vVG6PZPai_tB2FvL51_x6uB5asNIw",
+      "scope": "The target records the single sharp-threshold conjecture after Lemma 10, with sufficiency and sharpness as its conjuncts. Theorem 2 concerns forward-only generation. Theorem 1 concerns the complete-graph identification with partial Steiner systems.",
+      "source_statement": "Zhou’s arXiv:2609.08963v1, Section 2, page 4, immediately after Lemma 10, reads “We conjecture that the tight condition for this lemma is δ(G) ≥ 6.” The frozen manuscript spells out that sharp threshold."
+    },
+    "dependencies": "The frozen target imports Mathlib simple finite graphs and option equivalences. Its only mathematical inputs are the finite carrier, adjacency, graph isomorphism, natural comparison and reflexive transitive closure.",
+    "domains": "FiniteGraph packages a finite carrier and a Mathlib SimpleGraph. Both reachability families use arbitrary finite simple undirected endpoints. Thresholds range over the natural numbers, beginning at zero.",
+    "nonvacuity": "For each natural threshold d, the complete graph on d plus one vertices meets the lower bound. The sharpness conjunct quantifies a failure of the universal family equality for every d below six.",
+    "preparer": "site-publication-fef4c8958ad61968c0c4c5c6004ad0bd2612990e",
+    "reviewer": "site-review-m8pYI9pgYKRTF_vVG6PZPai_tB2FvL51_x6uB5asNIw",
+    "source_sha256": "a48664c74a86eda0c9cfa195042874e8463547ada5251070f3a8472641fdf6cd",
+    "target_digest": "e6740f8472f103e6b092a065610127615fd358cc83a449e92b2ee5d2b132ecd3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhichen Zhou"
+    ],
+    "locator": "arXiv:2609.08963v1. §2, p. 4, the unnumbered conjecture immediately after Lemma 10. Definitions 3–5 on p. 3 specify the moves and reachable families.",
+    "path": "README.md",
+    "prior_credit": "Zhou proves sufficiency at degree seven in Lemma 10 and conjectures the sharp threshold of six in the following remark. TrureTuring’s DeltaY.zhou_sharp_threshold at the cited revision proves sufficiency at six and failure at every lower natural threshold.",
+    "revision": "fef4c8958ad61968c0c4c5c6004ad0bd2612990e",
+    "sha256": "a48664c74a86eda0c9cfa195042874e8463547ada5251070f3a8472641fdf6cd"
+  },
+  "source_digest": "a48664c74a86eda0c9cfa195042874e8463547ada5251070f3a8472641fdf6cd",
+  "sources": {
+    "README.md": {
+      "sha256": "a48664c74a86eda0c9cfa195042874e8463547ada5251070f3a8472641fdf6cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Logic.Equiv.Option\n\nuniverse u\n\nstructure ZhouDeltaY.FiniteGraph where\n  V : Type u\n  graph : SimpleGraph V\n  finiteV : Finite V\n\ndef ZhouDeltaY.FiniteGraph.MinDegree (G : ZhouDeltaY.FiniteGraph) (d : ℕ) : Prop :=\n  ∀ x : G.V, d ≤ Nat.card ↥(G.graph.neighborSet x)\n\nstructure ZhouDeltaY.Site (V : Type*) where\n  a : V\n  b : V\n  c : V\n  ab : a ≠ b\n  ac : a ≠ c\n  bc : b ≠ c\n\ndef ZhouDeltaY.Site.Has {V : Type*} (T : ZhouDeltaY.Site V) (x : V) : Prop :=\n  x = T.a ∨ x = T.b ∨ x = T.c\n\n/-- The equivalence places the new center at the image of `none`. -/\nstructure ZhouDeltaY.ForwardSpec {A B : Type*} (G : SimpleGraph A) (H : SimpleGraph B) where\n  T : ZhouDeltaY.Site A\n  place : Option A ≃ B\n  triangle : ∀ x y, T.Has x → T.Has y → x ≠ y → G.Adj x y\n  old_old : ∀ x y, H.Adj (place (some x)) (place (some y)) ↔\n    G.Adj x y ∧ ¬ (T.Has x ∧ T.Has y ∧ x ≠ y)\n  center : ∀ x, H.Adj (place none) (place (some x)) ↔ T.Has x\n\n/-- The equivalence identifies the deleted center and all surviving vertices. -/\nstructure ZhouDeltaY.ReverseSpec {A B : Type*} (G : SimpleGraph A) (H : SimpleGraph B) where\n  T : ZhouDeltaY.Site B\n  place : Option B ≃ A\n  center : ∀ x, G.Adj (place none) (place (some x)) ↔ T.Has x\n  old_old : ∀ x y, H.Adj x y ↔\n    G.Adj (place (some x)) (place (some y)) ∨ (T.Has x ∧ T.Has y ∧ x ≠ y)\n\ndef ZhouDeltaY.ReverseSpec.Independent {A B : Type*} {G : SimpleGraph A} {H : SimpleGraph B}\n    (m : ZhouDeltaY.ReverseSpec G H) : Prop :=\n  ∀ x y, m.T.Has x → m.T.Has y → x ≠ y → ¬ G.Adj (m.place (some x)) (m.place (some y))\n\ndef ZhouDeltaY.GraphMove {A B : Type*} (strong : Bool)\n    (G : SimpleGraph A) (H : SimpleGraph B) : Prop :=\n  Nonempty (ZhouDeltaY.ForwardSpec G H) ∨\n    ∃ m : ZhouDeltaY.ReverseSpec G H, strong = true → m.Independent\n\nabbrev ZhouDeltaY.Reach (strong : Bool) (G H : ZhouDeltaY.FiniteGraph.{u}) : Prop :=\n  Relation.ReflTransGen (fun A B : ZhouDeltaY.FiniteGraph.{u} =>\n    ZhouDeltaY.GraphMove strong A.graph B.graph) G H\n\ndef ZhouDeltaY.Family (strong : Bool) (G H : ZhouDeltaY.FiniteGraph.{u}) : Prop :=\n  ∃ K : ZhouDeltaY.FiniteGraph.{u}, ZhouDeltaY.Reach strong G K ∧ Nonempty (K.graph ≃g H.graph)\n\n/-- Every starting graph meeting the bound has the same two reachable families. -/\ndef ZhouDeltaY.P (d : ℕ) : Prop :=\n  ∀ G : ZhouDeltaY.FiniteGraph.{u}, G.MinDegree d →\n    ∀ H : ZhouDeltaY.FiniteGraph.{u}, ZhouDeltaY.Family false G H ↔ ZhouDeltaY.Family true G H\n\ndef wishpool_target_prop : Prop :=\n  ZhouDeltaY.P.{u} 6 ∧ ∀ d : ℕ, d < 6 → ¬ ZhouDeltaY.P.{u} d\n",
+    "state": "preparing",
+    "target_digest": "e6740f8472f103e6b092a065610127615fd358cc83a449e92b2ee5d2b132ecd3"
+  },
+  "target_id": "proposition"
+}

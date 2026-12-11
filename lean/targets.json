@@ -24,6 +24,30 @@
           "value": "这一阈值给出起始图所需的最低度数下界。在该下界下，只在邻点两两不相邻的顶点实施逆变换，仍能得到原来的整个可达图族。"
         }
       },
+      "review": {
+        "boundary_cases": "Both histories may have length zero. Disconnected seeds are allowed. The Lean degree predicate holds vacuously for an empty carrier, which admits no move and satisfies family equality for every threshold.",
+        "correspondence": {
+          "conclusion": "The ordinary and strong reachable families coincide for every eligible seed at six. For each smaller natural threshold the universal equality fails.",
+          "correspondence": "ZhouDeltaY.P uses mutual endpoint membership up to graph isomorphism. If any ordinary history uses a non-strong reverse, it loses edges. All strong histories preserve edge count, and isomorphism preserves it too. Thus family equality also captures Lemma 10’s assertion that every reachable reverse is strong.",
+          "definitions": "The introduction on pages 1–2 selects simple-edge union for ordinary reverse moves. Definitions 3–5 on page 3 define the forward move, the ordinary and strong families, and the independence condition for a strong reverse.",
+          "hypotheses": "The starting graph is finite, simple and undirected. At each natural threshold every starting vertex meets the lower degree bound. All intermediate graphs are finite simple graphs and may have smaller degree.",
+          "reviewer": "site-review-m8pYI9pgYKRTF_vVG6PZPai_tB2FvL51_x6uB5asNIw",
+          "scope": "The target records the single sharp-threshold conjecture after Lemma 10, with sufficiency and sharpness as its conjuncts. Theorem 2 concerns forward-only generation. Theorem 1 concerns the complete-graph identification with partial Steiner systems.",
+          "source_statement": "Zhou’s arXiv:2609.08963v1, Section 2, page 4, immediately after Lemma 10, reads “We conjecture that the tight condition for this lemma is δ(G) ≥ 6.” The frozen manuscript spells out that sharp threshold."
+        },
+        "dependencies": "The frozen target imports Mathlib simple finite graphs and option equivalences. Its only mathematical inputs are the finite carrier, adjacency, graph isomorphism, natural comparison and reflexive transitive closure.",
+        "domains": "FiniteGraph packages a finite carrier and a Mathlib SimpleGraph. Both reachability families use arbitrary finite simple undirected endpoints. Thresholds range over the natural numbers, beginning at zero.",
+        "evidence": {
+          "audit_sha256": "cf1f4129ed1fb2bd8921d973be5016907cb22f3775bffd13cd1c3535d4d3e5cb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f78ba67bb7e3c1c64d28e6eb5323c5b7f11efb782cce3e5e44e9353ae0d4fe1e"
+        },
+        "nonvacuity": "For each natural threshold d, the complete graph on d plus one vertices meets the lower bound. The sharpness conjunct quantifies a failure of the universal family equality for every d below six.",
+        "preparer": "site-publication-fef4c8958ad61968c0c4c5c6004ad0bd2612990e",
+        "reviewer": "site-review-m8pYI9pgYKRTF_vVG6PZPai_tB2FvL51_x6uB5asNIw",
+        "source_sha256": "a48664c74a86eda0c9cfa195042874e8463547ada5251070f3a8472641fdf6cd",
+        "target_digest": "e6740f8472f103e6b092a065610127615fd358cc83a449e92b2ee5d2b132ecd3"
+      },
       "source": {
         "authors": [
           "Zhichen Zhou"
@@ -34,7 +58,7 @@
         "revision": "fef4c8958ad61968c0c4c5c6004ad0bd2612990e",
         "sha256": "a48664c74a86eda0c9cfa195042874e8463547ada5251070f3a8472641fdf6cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e6740f8472f103e6b092a065610127615fd358cc83a449e92b2ee5d2b132ecd3"
     }
   }
