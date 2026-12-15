@@ -15,16 +15,28 @@ private theorem graphMove_iff {A B : Type*} {strong : Bool}
     ZhouDeltaY.GraphMove strong G H ↔ DeltaY.GraphMove strong G H := by
   unfold ZhouDeltaY.GraphMove DeltaY.GraphMove
   constructor
-  · rintro (⟨m⟩ | ⟨m, hm⟩)
-    · exact Or.inl ⟨⟨⟨m.T.a, m.T.b, m.T.c, m.T.ab, m.T.ac, m.T.bc⟩,
-        m.place, m.triangle, m.old_old, m.center⟩⟩
-    · exact Or.inr ⟨⟨⟨m.T.a, m.T.b, m.T.c, m.T.ab, m.T.ac, m.T.bc⟩,
-        m.place, m.center, m.old_old⟩, hm⟩
-  · rintro (⟨m⟩ | ⟨m, hm⟩)
-    · exact Or.inl ⟨⟨⟨m.T.a, m.T.b, m.T.c, m.T.ab, m.T.ac, m.T.bc⟩,
-        m.place, m.triangle, m.old_old, m.center⟩⟩
-    · exact Or.inr ⟨⟨⟨m.T.a, m.T.b, m.T.c, m.T.ab, m.T.ac, m.T.bc⟩,
-        m.place, m.center, m.old_old⟩, hm⟩
+  · intro hMove
+    cases hMove with
+    | inl hForward =>
+        cases hForward with
+        | intro m =>
+            exact Or.inl ⟨⟨⟨m.T.a, m.T.b, m.T.c, m.T.ab, m.T.ac, m.T.bc⟩,
+              m.place, m.triangle, m.old_old, m.center⟩⟩
+    | inr hReverse =>
+        obtain ⟨m, hm⟩ := hReverse
+        exact Or.inr ⟨⟨⟨m.T.a, m.T.b, m.T.c, m.T.ab, m.T.ac, m.T.bc⟩,
+          m.place, m.center, m.old_old⟩, hm⟩
+  · intro hMove
+    cases hMove with
+    | inl hForward =>
+        cases hForward with
+        | intro m =>
+            exact Or.inl ⟨⟨⟨m.T.a, m.T.b, m.T.c, m.T.ab, m.T.ac, m.T.bc⟩,
+              m.place, m.triangle, m.old_old, m.center⟩⟩
+    | inr hReverse =>
+        obtain ⟨m, hm⟩ := hReverse
+        exact Or.inr ⟨⟨⟨m.T.a, m.T.b, m.T.c, m.T.ab, m.T.ac, m.T.bc⟩,
+          m.place, m.center, m.old_old⟩, hm⟩
 
 private theorem reachToSource {strong : Bool} {G H : ZhouDeltaY.FiniteGraph.{u}}
     (history : ZhouDeltaY.Reach strong G H) :
