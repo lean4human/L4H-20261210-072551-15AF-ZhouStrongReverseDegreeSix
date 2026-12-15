@@ -63,9 +63,16 @@ private theorem family_iff (strong : Bool) (G H : ZhouDeltaY.FiniteGraph.{u}) :
 private theorem threshold_iff (d : ℕ) : ZhouDeltaY.P.{u} d ↔ DeltaY.P.{u} d := by
   constructor
   · intro h G hd H
-    simpa only [family_iff] using (h (ofSource G) hd (ofSource H))
+    have ordinary : ZhouDeltaY.Family false (ofSource G) (ofSource H) ↔
+        DeltaY.SourceFamily false G H :=
+      family_iff false (ofSource G) (ofSource H)
+    have strong : ZhouDeltaY.Family true (ofSource G) (ofSource H) ↔
+        DeltaY.SourceFamily true G H :=
+      family_iff true (ofSource G) (ofSource H)
+    exact ordinary.symm.trans ((h (ofSource G) hd (ofSource H)).trans strong)
   · intro h G hd H
-    simpa only [family_iff] using (h (toSource G) hd (toSource H))
+    exact (family_iff false G H).trans
+      ((h (toSource G) hd (toSource H)).trans (family_iff true G H).symm)
 
 theorem wishpool_solution : wishpool_target_prop := by
   refine ⟨(threshold_iff 6).mpr DeltaY.zhou_sharp_threshold.1, ?_⟩
